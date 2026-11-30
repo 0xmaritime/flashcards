@@ -1,7 +1,7 @@
 {
-  "name": "QA Interview Flashcards",
-  "short_name": "QA Flashcards",
-  "description": "QA interview questions with answers to say aloud. Study them in order or at random.",
+  "name": "QA Interview Notes",
+  "short_name": "QA Notes",
+  "description": "Short articles on QA interview topics, with a search that shows every place a word is mentioned.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

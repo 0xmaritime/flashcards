@@ -1,20 +1,29 @@
-# QA Interview Flashcards
+# QA Interview Notes
 
-A small mobile-first website for learning QA interview questions. Each card has a question, a short answer to say aloud, and more detail if you want it.
+A small mobile-first website of short articles on QA interview topics. Its main job is finding things fast: type a word and see every article and every passage where it is mentioned.
 
 ## Using it
 
-- **In order / Random.** The switch at the top chooses between the study order and a shuffled deck. "Shuffle again" draws a new random order.
-- **Tap the card** (or press Space) to see the answer, then go to the next card.
-- **Swipe** left for the next card and right for the previous one. On a keyboard: `←` `→` move.
-- **Topic menu.** Study everything, one section, or one topic.
-- **Which cards.** All cards, or a priority set.
-- Nothing is scored or tracked. Only the topic, the order and your place are saved in the browser, so you continue where you stopped. Nothing is sent anywhere.
-- After the first visit the site also opens without a connection.
+- **Search.** Type in the box at the top. Results appear as you type, with the matching words highlighted in each passage.
+  - Several words: the article must mention all of them.
+  - `"quoted words"` must appear exactly as typed.
+  - A word matches from the start of a word and ignores a plural ending: `code` finds code, codes and coded. Shorter words find more.
+  - The chips under the count filter the results by topic.
+- **Open a result** to read the article. The words stay highlighted, and the small bar under the title steps through each match. "Results for…" takes you back to the same place in the list.
+- **Browse.** The start page lists every topic. "Priority articles" collects the topics worth knowing best.
+- **Keyboard.** `/` jumps to the search box, `↓` and `↑` move through results, `Enter` opens one, `Esc` clears the search.
+- Every view has its own address, so links and the Back button work.
+- Nothing is stored or sent anywhere. After the first visit the site also opens without a connection.
+
+## Each article
+
+- **In plain words**: an everyday explanation, on the priority topics.
+- **Short answer**: what to say aloud in an interview.
+- **More detail**: tables, examples and commands.
 
 ## Running it locally
 
-The page loads `deck.json`, so it needs a web server; opening `index.html` as a file will not work.
+The page loads `articles.json`, so it needs a web server; opening `index.html` as a file will not work.
 
 ```bash
 python3 -m http.server 8000
@@ -28,21 +37,20 @@ Then open <http://localhost:8000>.
 |---|---|
 | `index.html` | The page |
 | `styles.css` | Layout and colours, light and dark |
-| `app.js` | Deck building, modes, swipe and keyboard |
-| `deck.json` | The cards |
+| `app.js` | Search, highlighting, views and navigation |
+| `articles.json` | The articles |
 | `sw.js`, `manifest.webmanifest`, `icon.svg` | Offline support and the home-screen icon |
 
-## Editing the cards
+## Editing the articles
 
-`deck.json` has a `cards` array, one card per line, in study order:
+`articles.json` is one array, one article per line, in reading order:
 
 | Field | Meaning |
 |---|---|
-| `id` | Stable id; your place is saved under it, so do not change it for an existing card |
+| `id` | Stable id, used in the article's address |
 | `s`, `t`, `tid` | Section, topic name, topic id |
-| `q` | The question |
-| `a` | The answer to say aloud, plain text |
+| `q` | The title |
+| `plain` | Optional "In plain words" text, HTML |
+| `a` | The short answer, plain text |
 | `d` | More detail, HTML |
-| `none`, `gap` | Optional: put the card in a priority set |
-
-The names of the priority sets are in `sets` at the top of the file.
+| `pri` | Optional: lists the article under "Priority articles" |

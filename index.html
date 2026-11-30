@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>QA Interview Flashcards</title>
-<meta name="description" content="QA interview questions with answers to say aloud. Study them in order or at random.">
+<title>QA Interview Notes</title>
+<meta name="description" content="Short articles on QA interview topics, with a search that shows every place a word is mentioned.">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151C23" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,34 +16,23 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="app">
-  <header class="top">
-    <div class="bar">
-      <h1>QA Flashcards</h1>
-      <div class="seg" role="group" aria-label="Card order">
-        <button type="button" id="modeSeq" data-mode="seq" aria-pressed="true">In order</button>
-        <button type="button" id="modeRnd" data-mode="rnd" aria-pressed="false">Random</button>
-      </div>
-    </div>
-    <div class="filters">
-      <select id="topicSel" aria-label="Topic">
-        <option value="all">All topics</option>
-      </select>
-      <select id="setSel" aria-label="Which cards">
-        <option value="all">All cards</option>
-      </select>
-    </div>
-    <div class="progress">
-      <div class="row"><span id="pos">Loading…</span></div>
-      <div class="track"><i id="bar"></i></div>
-    </div>
-  </header>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/">QA Interview Notes</a>
+    <form class="search" id="searchForm" role="search" autocomplete="off">
+      <svg class="glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="Search every article, e.g. status codes" aria-label="Search every article" spellcheck="false" autocapitalize="off">
+      <kbd class="slash" aria-hidden="true">/</kbd>
+      <button type="button" class="clear" id="clear" aria-label="Clear the search" hidden>×</button>
+    </form>
+  </div>
+</header>
 
-  <main class="stage" id="stage" aria-live="polite"></main>
-
-  <footer class="actions" id="actions"></footer>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Topics"></nav>
+  <main id="main" tabindex="-1"><p class="note">Loading the articles…</p></main>
 </div>
-<noscript><p style="padding:16px">This page needs JavaScript to show the flashcards.</p></noscript>
+<noscript><p style="padding:16px">This page needs JavaScript to show and search the articles.</p></noscript>
 <script src="app.js"></script>
 </body>
 </html>
